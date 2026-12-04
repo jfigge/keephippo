@@ -89,7 +89,7 @@ func TestWebsiteInternalLinks(t *testing.T) {
 func TestWebsiteRequiredFiles(t *testing.T) {
 	siteRoot := filepath.Join(repoRoot(t), "website")
 	required := []string{
-		"index.html", "features.html", "downloads.html", "vs-vault.html", "privacy.html",
+		"index.html", "features.html", "downloads.html", "releases.html", "vs-vault.html", "privacy.html",
 		"site.css", "robots.txt", "sitemap.xml", "CNAME", "og-image.png", "versions.json",
 		"docs/index.html", "docs/command-reference.html",
 	}

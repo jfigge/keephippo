@@ -1,0 +1,19 @@
+{
+  "repo": "jfigge/keephippo",
+  "releases": [
+    {
+      "version": "0.4.0",
+      "date": "2026-07-06",
+      "commits": [
+        {
+          "hash": "872272b",
+          "summary": "Releases are built and published by GoReleaser on a tag: binaries for six platforms, archives and checksums, and the Downloads page follows"
+        },
+        {
+          "hash": "2b63b86",
+          "summary": "macOS binaries are signed with the herd's Developer ID, and a Homebrew cask is published: brew install jfigge/tap/keephippo"
+        }
+      ]
+    }
+  ]
+}

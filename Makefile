@@ -52,7 +52,7 @@ LDFLAGS    := -s -w \
 
 .DEFAULT_GOAL := all
 
-.PHONY: all help version info tools install debug dev fmt fmt-check lint test e2e compat vuln \
+.PHONY: all help version info tools install debug dev fmt fmt-check lint test e2e compat vuln release-notes \
 	build build-mac build-linux build-win dist dist-mac dist-linux dist-win \
 	sign-mac sign-win release dev-certs icons ui docs docs-images site clean
 
@@ -181,6 +181,9 @@ sign-win: ## Authenticode-sign Windows artifacts (no-op if creds absent)
 release: ## Cut a release: make release VERSION=1.2.3
 	@./scripts/release.sh "$(VERSION)"
 
+release-notes: ## Re-render website/releases.html from website/release-notes.json
+	@node scripts/build-release-notes.mjs
+
 # ---- helpers ----
 dev-certs: ## Generate self-signed TLS certs into src/testdata/
 	@./scripts/gen-cert.sh
@@ -204,6 +207,7 @@ docs: ## Run the docs checks (command coverage, image dimensions, links)
 site: ## Build the marketing/docs website into website/ (needs Node + marked)
 	npm ci
 	npm run build:site
+	npm run test:site
 	@$(GO) -C $(SRC) test ./internal/command/ -run TestWebsite -count=1
 
 clean: ## Remove build/ and dist/

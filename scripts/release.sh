@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Cut a release: validate → confirm on main & in sync → gate on tests →
-# fast-forward the 'release' branch → tag → push. Invoked by `make release`.
+# add the release notes in a "Release vX" commit → fast-forward the 'release'
+# branch → tag → push. Invoked by `make release`.
+#
+# The release notes: scripts/build-release-notes.mjs --add writes the version's
+# entry into website/release-notes.json (one line per commit since the last
+# tag) and re-renders website/releases.html. hippoherd.com reads the same JSON
+# for Keep Hippo's "What's changed".
 set -euo pipefail
 
 VERSION="${1:-}"
@@ -35,8 +41,13 @@ echo "==> Running tests before tagging"
 make test
 
 echo
-read -r -p "Tag $TAG and push main + release + tag to origin? [y/N] " ans
+read -r -p "Add the release notes, tag $TAG and push main + release + tag to origin? [y/N] " ans
 [[ "$ans" == "y" || "$ans" == "Y" ]] || { echo "aborted"; exit 1; }
+
+echo "==> Adding $TAG to the release notes"
+node scripts/build-release-notes.mjs --add "$VERSION"
+git add website/release-notes.json website/releases.html
+git commit -q -m "Release $TAG"
 
 git branch -f release main
 git tag -a "$TAG" -m "Release $TAG"
