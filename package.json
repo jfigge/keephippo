@@ -7,7 +7,9 @@
   "scripts": {
     "build:versions": "node scripts/build-versions.mjs",
     "build:docs": "node scripts/build-docs.mjs",
-    "build:site": "node scripts/build-versions.mjs && node scripts/build-docs.mjs"
+    "build:notes": "node scripts/build-release-notes.mjs",
+    "build:site": "node scripts/build-versions.mjs && node scripts/build-docs.mjs && node scripts/build-release-notes.mjs",
+    "test:site": "node --test scripts/build-release-notes.test.mjs"
   },
   "devDependencies": {
     "marked": "^12.0.0"
